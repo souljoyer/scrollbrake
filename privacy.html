@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Privacy Policy — ScrollBrake</title>
+  <meta name="description" content="Privacy Policy for ScrollBrake Android app, including Android AccessibilityService disclosure, Google Play Billing & RevenueCat handling, and optional crash reporting.">
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #14181F;
+      --border: #232A35;
+      --text: #F3F5F7;
+      --text-secondary: #94A0B2;
+      --text-muted: #667285;
+      --accent: #5E8BFF;
+      --healthy: #34D399;
+      --healthy-soft: rgba(52, 211, 153, 0.12);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F5F7FA;
+        --surface: #FFFFFF;
+        --border: #E2E8F0;
+        --text: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+        --accent: #3B6EF6;
+        --healthy: #059669;
+        --healthy-soft: rgba(5, 150, 105, 0.10);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #5E8BFF, #A78BFA);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.925rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 40px 0 56px;
+    }
+
+    .doc-header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .callout {
+      background: var(--healthy-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--healthy);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    ul:last-child {
+      margin-bottom: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>ScrollBrake</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Developer: <strong>ScrollBrake</strong> &middot;
+        Effective Date: <strong>December 2, 2026</strong> &middot;
+        Contact: <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="callout">
+      <strong>Short version:</strong> ScrollBrake is built to work locally on your Android device.
+      We do not require accounts, we do not show ads, we do not sell data, and your screen content,
+      private messages, and scroll history never leave your phone.
+    </div>
+
+    <section class="card">
+      <h2>1. Who We Are</h2>
+      <p>
+        This Privacy Policy explains how <strong>ScrollBrake</strong> ("we", "our", or "the app")
+        handles information when you use the ScrollBrake Android application
+        (<code>com.scrollbrake.app</code>). If you have any questions about this policy or your
+        data, contact us at
+        <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Use of the Android AccessibilityService API</h2>
+      <p>
+        ScrollBrake's core functionality relies on Android's <code>AccessibilityService</code> API.
+        You must explicitly grant this permission in Android Settings after reviewing our in-app
+        prominent disclosure.
+      </p>
+      <p>ScrollBrake uses the AccessibilityService strictly for the following on-device actions:</p>
+      <ul>
+        <li>
+          <strong>Short-form video feed detection:</strong> Identifying when you are viewing and
+          scrolling short-form video feeds inside the apps you explicitly enable (TikTok, Instagram
+          Reels, YouTube Shorts, Facebook Reels, Reddit Watch, X Videos, and Snapchat Spotlight) in
+          order to display a Pause Screen.
+        </li>
+        <li>
+          <strong>Returning to your Home screen:</strong> Performing the system Home action when you
+          tap <em>Close App</em> on the Pause Screen.
+        </li>
+        <li>
+          <strong>Shared-chat video exception:</strong> Recognizing when you navigate from a
+          messaging app into a supported video app so you can watch a single video sent in a chat
+          without triggering a pause (when this option is enabled).
+        </li>
+        <li>
+          <strong>Accessibility Settings Guard (Strict Mode):</strong> Detecting when ScrollBrake's
+          own Android Accessibility Settings screen is opened during an active Strict Mode session
+          in order to present a 15-second cooldown pause (when this option is enabled).
+        </li>
+      </ul>
+      <p>
+        <strong>Zero off-device Accessibility data:</strong> All AccessibilityService inspection
+        occurs strictly in volatile memory on your device. Screen content, text, typed inputs,
+        passwords, private messages, and scrolling history are <strong>never collected, never
+        logged, never uploaded to any server, and never shared with third parties</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Data Stored Locally on Your Device</h2>
+      <p>
+        ScrollBrake stores your app configuration and usage counters locally on your device using
+        Android DataStore and a local Room database:
+      </p>
+      <ul>
+        <li>Selected monitored platforms, pause duration, Wave Mode parameters, and schedules;</li>
+        <li>Strict Mode lock timers, Focus Sprint state, theme, language, and app icon preferences;</li>
+        <li>Local pause session counts (closed vs. continued), daily Control Score, streaks, and milestone progress.</li>
+      </ul>
+      <p>
+        This information stays solely on your device. You can erase your pause history and counters
+        at any time inside the app via <strong>Stats &rarr; Reset statistics</strong>, or delete all
+        local app data by uninstalling ScrollBrake.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Subscriptions &amp; Purchases (Google Play Billing &amp; RevenueCat)</h2>
+      <p>
+        ScrollBrake offers optional paid upgrades (<strong>ScrollBrake Pro</strong> subscriptions
+        and a one-time Lifetime purchase) processed exclusively through <strong>Google Play
+        Billing</strong>. We never see, collect, or store your credit card numbers or billing
+        address.
+      </p>
+      <p>
+        To validate receipts, manage Pro entitlement status, and support <em>Restore Purchases</em>
+        across reinstalls, ScrollBrake uses <strong>RevenueCat</strong>. For this purpose only, the
+        following technical purchase metadata may be processed by Google Play and RevenueCat:
+      </p>
+      <ul>
+        <li>An anonymous app user identifier generated by RevenueCat (no name or email required);</li>
+        <li>Google Play purchase tokens and order/transaction identifiers;</li>
+        <li>Purchased product/entitlement identifiers, subscription status, and renewal/expiration dates.</li>
+      </ul>
+      <p>
+        For details on how these providers handle billing data, please review the
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        and the
+        <a href="https://www.revenuecat.com/privacy" rel="noopener noreferrer">RevenueCat Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Optional Anonymous Crash Reports (Firebase Crashlytics)</h2>
+      <p>
+        To help fix technical bugs and improve app stability, ScrollBrake may include optional
+        anonymous crash reporting via <strong>Firebase Crashlytics</strong> (when configured in a
+        release build). If an unexpected crash occurs while crash reporting is enabled, only
+        technical diagnostic data is transmitted — such as crash stack traces, app version, Android
+        OS version, device model, and an installation crash UUID.
+      </p>
+      <p>
+        Crash reports never include your scroll history, monitored app list, screen content, or
+        personal messages. We do not use Firebase Analytics, advertising SDKs, or the Android
+        Advertising ID (<code>AD_ID</code>).
+      </p>
+      <p>
+        <strong>How to disable crash reports:</strong> You can turn off anonymous crash reporting at
+        any time directly in the app by going to
+        <strong>Friction (Settings) &rarr; Advanced Settings &rarr; Privacy &amp; Experimental &rarr;
+        Anonymous crash reports</strong> and switching it off.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Other Permissions</h2>
+      <ul>
+        <li>
+          <strong>Display over other apps:</strong> Used to show the Pause Screen overlay above
+          monitored short-video feeds.
+        </li>
+        <li>
+          <strong>Notifications &amp; Foreground Service:</strong> Used to display a persistent
+          status notification while protection is active so Android does not unexpectedly terminate
+          monitoring in the background.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>7. Data Retention &amp; Children's Privacy</h2>
+      <p>
+        Local data remains on your device only until you reset statistics or uninstall the app.
+        Purchase verification records retained by Google Play and RevenueCat follow their respective
+        legal and financial retention policies.
+      </p>
+      <p>
+        ScrollBrake is not directed to children under 13 (or the minimum digital consent age in your
+        jurisdiction), and we do not knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Your Privacy Rights &amp; Contact</h2>
+      <p>
+        Depending on your location (including the EEA, UK, or California), you may have rights to
+        access, delete, or restrict processing of personal data associated with your use of the app.
+        Because ScrollBrake does not operate user accounts or store personal profiles on our own
+        servers, you have direct control over local data on your device and can opt out of anonymous
+        crash reporting inside Advanced Settings.
+      </p>
+      <p>
+        For privacy inquiries, data deletion assistance regarding purchase identifiers, or any
+        questions about this Privacy Policy, email us at
+        <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy if our app features or legal requirements change. Any
+        updates will be posted on this page with a revised Effective Date.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 ScrollBrake. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Terms of Service — ScrollBrake</title>
+  <meta name="description" content="Terms of Service for ScrollBrake Android app, including ScrollBrake Pro subscriptions, auto-renewal terms, cancellation, refunds, and limitation of liability.">
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #14181F;
+      --border: #232A35;
+      --text: #F3F5F7;
+      --text-secondary: #94A0B2;
+      --text-muted: #667285;
+      --accent: #5E8BFF;
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F5F7FA;
+        --surface: #FFFFFF;
+        --border: #E2E8F0;
+        --text: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+        --accent: #3B6EF6;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #5E8BFF, #A78BFA);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.925rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 40px 0 56px;
+    }
+
+    .doc-header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    ul:last-child {
+      margin-bottom: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>ScrollBrake</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html" class="active">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <h1>Terms of Service</h1>
+      <p class="meta">
+        Developer: <strong>ScrollBrake</strong> &middot;
+        Effective Date: <strong>December 2, 2026</strong> &middot;
+        Contact: <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, installing, or using the <strong>ScrollBrake</strong> Android application,
+        you agree to be bound by these Terms of Service ("Terms") and our
+        <a href="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, please do not
+        use the app.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Description &amp; Intended Use</h2>
+      <p>
+        ScrollBrake is a personal digital wellbeing utility designed to help you interrupt habitual
+        short-form video scrolling through voluntary, configurable pause screens, Wave Mode timers,
+        schedules, Focus Sprints, and Strict Mode friction.
+      </p>
+      <ul>
+        <li>
+          ScrollBrake is a self-management aid and is <strong>not</strong> a medical, therapeutic,
+          or clinical device, nor a foolproof parental control or enterprise device-management lock.
+        </li>
+        <li>
+          You are responsible for granting, configuring, and managing Android system permissions
+          (such as Accessibility Service, Display over other apps, and battery settings) on your own
+          device.
+        </li>
+        <li>
+          You agree not to reverse engineer, redistribute, resell, or misuse the application in
+          violation of applicable laws or Google Play policies.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. ScrollBrake Pro Subscriptions &amp; Purchases</h2>
+      <p>
+        ScrollBrake offers both free features and optional paid upgrades under
+        <strong>ScrollBrake Pro</strong> (including Monthly subscriptions, Annual subscriptions,
+        and a one-time Lifetime purchase). Prices are displayed inside the app in your local
+        currency via Google Play before purchase.
+      </p>
+      <ul>
+        <li>
+          <strong>Auto-Renewal:</strong> Monthly and Annual subscriptions renew automatically at
+          the end of each billing period at the standard renewal price shown at checkout, unless
+          canceled at least <strong>24 hours</strong> before the renewal date. If an introductory
+          promotional discount applies (such as a discounted first year or first month), standard
+          pricing takes effect upon renewal.
+        </li>
+        <li>
+          <strong>Managing &amp; Canceling Subscriptions:</strong> All billing, renewals, and
+          cancellations are handled directly by <strong>Google Play</strong>. You can manage or
+          cancel your subscription at any time in the Google Play Store app under
+          <em>Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. Uninstalling
+          ScrollBrake does not cancel an active subscription.
+        </li>
+        <li>
+          <strong>Lifetime Purchase:</strong> The Lifetime plan is a one-time, non-recurring
+          purchase with no auto-renewal, granting access to ScrollBrake Pro features for the active
+          commercial lifetime of the ScrollBrake Android app.
+        </li>
+        <li>
+          <strong>Restoring Purchases:</strong> If you reinstall ScrollBrake or switch Android
+          devices using the same Google account, tap <em>Restore Purchases</em> on the Paywall
+          screen to restore your active Pro access.
+        </li>
+        <li>
+          <strong>Refunds:</strong> All payments and refund requests are governed by
+          <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener noreferrer">Google Play's Refund Policy</a>.
+          If you experience a technical billing issue, you may also reach out to us at
+          <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Third-Party Apps &amp; Platform Changes</h2>
+      <p>
+        ScrollBrake interacts locally with Android's UI layer to detect short-form video feeds in
+        third-party apps such as TikTok, Instagram, YouTube, Facebook, Reddit, X, and Snapchat.
+        ScrollBrake is an independent application and is not affiliated with, sponsored by, or
+        endorsed by any of these platforms. All third-party product names and trademarks remain the
+        property of their respective owners.
+      </p>
+      <p>
+        Because third-party apps and Android OEM firmware periodically change their layouts or
+        background process policies, uninterrupted detection on every third-party app update cannot
+        be guaranteed, though we make reasonable efforts to maintain compatibility.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Intellectual Property</h2>
+      <p>
+        All rights, title, and interest in and to ScrollBrake — including its source code, visual
+        design, icons, audio assets, copy, and branding — belong to ScrollBrake and are protected by
+        applicable intellectual property laws. You are granted a limited, non-exclusive,
+        non-transferable, revocable license to use the app for personal, non-commercial purposes.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>
+        ScrollBrake is provided on an <strong>"as is"</strong> and <strong>"as available"</strong>
+        basis without warranties of any kind, whether express or implied, including implied
+        warranties of merchantability, fitness for a particular purpose, or uninterrupted
+        availability.
+      </p>
+      <p>
+        To the maximum extent permitted by applicable law, ScrollBrake shall not be liable for any
+        indirect, incidental, special, consequential, or punitive damages, or any loss of data,
+        time, or productivity arising from your use of or inability to use the app. Where liability
+        cannot be excluded by law, our total aggregate liability shall not exceed the amount you
+        paid for ScrollBrake Pro during the 12 months preceding the claim.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Changes to These Terms</h2>
+      <p>
+        We may update these Terms from time to time to reflect app updates, pricing structures, or
+        legal requirements. Continued use of ScrollBrake after updated Terms are posted on this page
+        constitutes acceptance of the revised Terms.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have questions about these Terms of Service or need support with ScrollBrake, please
+        contact us at <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 ScrollBrake. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

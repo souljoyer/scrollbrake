@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>ScrollBrake — Mindful Pauses for Short-Form Video</title>
+  <meta name="description" content="ScrollBrake is an offline-first Android digital wellbeing tool that breaks short-form video autopilot with calm, local-only pause screens. No ads, no tracking.">
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #14181F;
+      --surface-elevated: #1B212B;
+      --border: #232A35;
+      --text: #F3F5F7;
+      --text-secondary: #94A0B2;
+      --text-muted: #667285;
+      --accent: #5E8BFF;
+      --accent-soft: rgba(94, 139, 255, 0.14);
+      --healthy: #34D399;
+      --healthy-soft: rgba(52, 211, 153, 0.14);
+      --strict: #A78BFA;
+      --strict-soft: rgba(167, 139, 250, 0.14);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F5F7FA;
+        --surface: #FFFFFF;
+        --surface-elevated: #EDF1F7;
+        --border: #E2E8F0;
+        --text: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+        --accent: #3B6EF6;
+        --accent-soft: rgba(59, 110, 246, 0.10);
+        --healthy: #059669;
+        --healthy-soft: rgba(5, 150, 105, 0.10);
+        --strict: #7C3AED;
+        --strict-soft: rgba(124, 58, 237, 0.10);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--strict));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.925rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--healthy-soft);
+      color: var(--healthy);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--healthy);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.075rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      padding: 28px 0 40px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 32px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-healthy {
+      background: var(--healthy-soft);
+      color: var(--healthy);
+    }
+
+    .badge-strict {
+      background: var(--strict-soft);
+      color: var(--strict);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .privacy-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .privacy-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .privacy-banner p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .banner-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.925rem;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>ScrollBrake</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:scrollbrakestudio@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span>100% Offline-First · No Ads · No Tracking</span>
+      </div>
+      <h1>Break short-form scroll autopilot without blocking your apps.</h1>
+      <p>
+        ScrollBrake is a calm Android digital wellbeing tool that adds a brief, mindful pause when
+        endless short-video feeds pull you into autopilot — completely local on your device.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
+        <a class="btn btn-secondary" href="mailto:scrollbrakestudio@gmail.com">Contact Support</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">Key Features</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card-badge badge-accent">7 Platforms</span>
+          <h3>Short-Form Feed Protection</h3>
+          <p>
+            Works across TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Reddit Watch,
+            X Videos, and Snapchat Spotlight — while letting you watch single videos shared by
+            friends in chats without interruption.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-badge badge-healthy">Adaptive Pauses</span>
+          <h3>Wave Mode &amp; Schedules</h3>
+          <p>
+            Gradually increases pause countdowns each time you choose to keep scrolling, and resets
+            automatically after idle time. Pair it with automated Evening Wind-Down or Focus
+            schedules.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-badge badge-strict">Commitment</span>
+          <h3>Strict Mode &amp; Focus Sprints</h3>
+          <p>
+            Lock your settings for a chosen window or run a high-friction Focus Sprint. Weakening
+            protection requires a 20-second cooldown, confirmation phrase, and optional
+            Accessibility Settings Guard.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-badge badge-accent">On-Device Insights</span>
+          <h3>Control Score &amp; Milestones</h3>
+          <p>
+            Track your daily Control Score, close-rate trends, streaks, and 36 unlockable
+            milestones with live Home Screen widgets — stored strictly in local device storage.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-heading">
+      <div class="privacy-banner">
+        <h2 id="privacy-heading">Built for Privacy from Day One</h2>
+        <p>
+          ScrollBrake uses Android's Accessibility Service exclusively on your device to detect
+          short-video feeds and present pause screens. Your screen content, messages, and scroll
+          history never leave your phone.
+        </p>
+        <div class="banner-links">
+          <a href="privacy.html">Privacy Policy &rarr;</a>
+          <a href="terms.html">Terms of Service &rarr;</a>
+          <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 ScrollBrake. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
