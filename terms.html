@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Terms of Service — ScrollBrake</title>
-  <meta name="description" content="Terms of Service for ScrollBrake Android app, including ScrollBrake Pro subscriptions, auto-renewal terms, cancellation, refunds, and limitation of liability.">
+  <meta name="description" content="Terms of Service for the ScrollBrake Android app, including ScrollBrake Pro subscriptions, auto-renewal terms, cancellation, refunds, and limitation of liability.">
+  <link rel="canonical" href="https://souljoyer.github.io/scrollbrake/terms.html">
+  <meta property="og:title" content="Terms of Service — ScrollBrake">
+  <meta property="og:description" content="Terms of Service and ScrollBrake Pro subscription conditions for the ScrollBrake Android application.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://souljoyer.github.io/scrollbrake/terms.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235E8BFF'/%3E%3Cstop offset='100%25' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0B0D10;
       --surface: #14181F;
       --border: #232A35;
       --text: #F3F5F7;
-      --text-secondary: #94A0B2;
-      --text-muted: #667285;
+      --text-secondary: #A3B0C2;
+      --text-muted: #8A96A8;
       --accent: #5E8BFF;
+      --accent-soft: rgba(94, 139, 255, 0.12);
+      --strict: #A78BFA;
       --radius: 16px;
     }
 
@@ -25,8 +33,10 @@
         --border: #E2E8F0;
         --text: #0F172A;
         --text-secondary: #475569;
-        --text-muted: #64748B;
+        --text-muted: #526071;
         --accent: #3B6EF6;
+        --accent-soft: rgba(59, 110, 246, 0.10);
+        --strict: #7C3AED;
       }
     }
 
@@ -37,11 +47,19 @@
     }
 
     body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 0 56px;
     }
 
     a {
@@ -53,6 +71,12 @@
       text-decoration: underline;
     }
 
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
     .container {
       max-width: 780px;
       margin: 0 auto;
@@ -61,14 +85,14 @@
 
     header {
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 16px 0;
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px 20px;
       flex-wrap: wrap;
     }
 
@@ -90,7 +114,7 @@
       width: 30px;
       height: 30px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #5E8BFF, #A78BFA);
+      background: linear-gradient(135deg, var(--accent), var(--strict));
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -103,7 +127,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
       font-size: 0.925rem;
     }
 
@@ -116,10 +141,6 @@
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
-    }
-
-    main {
-      padding: 40px 0 56px;
     }
 
     .doc-header {
@@ -137,6 +158,17 @@
     .meta {
       color: var(--text-muted);
       font-size: 0.92rem;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+      color: var(--text);
     }
 
     .card {
@@ -190,7 +222,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
+      padding: 24px 0 36px;
       color: var(--text-muted);
       font-size: 0.875rem;
     }
@@ -224,7 +256,8 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html" class="active">Terms of Service</a>
+        <a href="terms.html" class="active" aria-current="page">Terms of Service</a>
+        <a href="mailto:scrollbrakestudio@gmail.com">Support</a>
       </nav>
     </div>
   </header>
@@ -237,6 +270,12 @@
         Effective Date: <strong>December 2, 2026</strong> &middot;
         Contact: <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
       </p>
+    </div>
+
+    <div class="callout">
+      <strong>Key billing terms:</strong> Monthly and Annual ScrollBrake Pro subscriptions renew
+      automatically unless canceled in Google Play at least 24 hours before renewal. The Lifetime
+      plan is a one-time purchase with no recurring billing.
     </div>
 
     <section class="card">
@@ -254,7 +293,7 @@
       <p>
         ScrollBrake is a personal digital wellbeing utility designed to help you interrupt habitual
         short-form video scrolling through voluntary, configurable pause screens, Wave Mode timers,
-        schedules, Focus Sprints, and Strict Mode friction.
+        schedules, Focus Sprints, Strict Mode friction, and local Control Score insights.
       </p>
       <ul>
         <li>
@@ -308,7 +347,7 @@
         </li>
         <li>
           <strong>Refunds:</strong> All payments and refund requests are governed by
-          <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener noreferrer">Google Play's Refund Policy</a>.
+          <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play's Refund Policy</a>.
           If you experience a technical billing issue, you may also reach out to us at
           <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>.
         </li>
@@ -382,6 +421,7 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
         <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
       </div>
     </div>

@@ -6,6 +6,12 @@
   <meta name="color-scheme" content="dark light">
   <title>ScrollBrake — Mindful Pauses for Short-Form Video</title>
   <meta name="description" content="ScrollBrake is an offline-first Android digital wellbeing tool that breaks short-form video autopilot with calm, local-only pause screens. No ads, no tracking.">
+  <link rel="canonical" href="https://souljoyer.github.io/scrollbrake/">
+  <meta property="og:title" content="ScrollBrake — Mindful Pauses for Short-Form Video">
+  <meta property="og:description" content="Break short-form scroll autopilot without blocking your apps. 100% local on Android — no ads, no accounts, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://souljoyer.github.io/scrollbrake/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235E8BFF'/%3E%3Cstop offset='100%25' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0B0D10;
@@ -13,8 +19,8 @@
       --surface-elevated: #1B212B;
       --border: #232A35;
       --text: #F3F5F7;
-      --text-secondary: #94A0B2;
-      --text-muted: #667285;
+      --text-secondary: #A3B0C2;
+      --text-muted: #8A96A8;
       --accent: #5E8BFF;
       --accent-soft: rgba(94, 139, 255, 0.14);
       --healthy: #34D399;
@@ -32,7 +38,7 @@
         --border: #E2E8F0;
         --text: #0F172A;
         --text-secondary: #475569;
-        --text-muted: #64748B;
+        --text-muted: #526071;
         --accent: #3B6EF6;
         --accent-soft: rgba(59, 110, 246, 0.10);
         --healthy: #059669;
@@ -49,11 +55,18 @@
     }
 
     body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      flex: 1;
     }
 
     a {
@@ -65,6 +78,13 @@
       text-decoration: underline;
     }
 
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     .container {
       max-width: 920px;
       margin: 0 auto;
@@ -73,14 +93,14 @@
 
     header {
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 16px 0;
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px 20px;
       flex-wrap: wrap;
     }
 
@@ -115,7 +135,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
       font-size: 0.925rem;
     }
 
@@ -124,13 +145,14 @@
       font-weight: 500;
     }
 
+    .nav-links a.active,
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
     }
 
     .hero {
-      padding: 64px 0 44px;
+      padding: 60px 0 40px;
       text-align: center;
     }
 
@@ -153,6 +175,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--healthy);
+      flex-shrink: 0;
     }
 
     h1 {
@@ -185,7 +208,7 @@
       border-radius: 12px;
       font-size: 0.95rem;
       font-weight: 600;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
     .btn:hover {
@@ -205,14 +228,52 @@
     }
 
     .section {
-      padding: 28px 0 40px;
+      padding: 24px 0 36px;
     }
 
     .section-title {
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
     .grid {
@@ -221,13 +282,14 @@
       gap: 16px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
+      .steps,
       .grid {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding: 44px 0 32px;
+        padding: 40px 0 28px;
       }
     }
 
@@ -294,6 +356,11 @@
       font-size: 0.95rem;
     }
 
+    .meta-note {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
     .banner-links {
       display: flex;
       gap: 18px;
@@ -304,9 +371,9 @@
     }
 
     footer {
-      margin-top: 32px;
+      margin-top: 24px;
       border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
+      padding: 24px 0 36px;
       color: var(--text-muted);
       font-size: 0.875rem;
     }
@@ -338,6 +405,7 @@
         <span>ScrollBrake</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="mailto:scrollbrakestudio@gmail.com">Support</a>
@@ -357,9 +425,30 @@
         endless short-video feeds pull you into autopilot — completely local on your device.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.scrollbrake.app" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
         <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
-        <a class="btn btn-secondary" href="mailto:scrollbrakestudio@gmail.com">Contact Support</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Choose your platforms</h3>
+          <p>Select which short-video feeds to monitor and pick a Gentle, Balanced, or Strict preset.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Pause on autopilot</h3>
+          <p>After your chosen number of swipes, ScrollBrake shows a calm countdown pause screen.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Decide consciously</h3>
+          <p>Close the app in one tap to return Home, or wait out the countdown to keep watching.</p>
+        </div>
       </div>
     </section>
 
@@ -371,7 +460,7 @@
           <h3>Short-Form Feed Protection</h3>
           <p>
             Works across TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Reddit Watch,
-            X Videos, and Snapchat Spotlight — while letting you watch single videos shared by
+            X Videos, and Snapchat Spotlight — while letting you watch single videos sent by
             friends in chats without interruption.
           </p>
         </article>
@@ -390,7 +479,7 @@
           <span class="card-badge badge-strict">Commitment</span>
           <h3>Strict Mode &amp; Focus Sprints</h3>
           <p>
-            Lock your settings for a chosen window or run a high-friction Focus Sprint. Weakening
+            Lock your settings for a chosen window or start a high-friction Focus Sprint. Weakening
             protection requires a 20-second cooldown, confirmation phrase, and optional
             Accessibility Settings Guard.
           </p>
@@ -401,7 +490,7 @@
           <h3>Control Score &amp; Milestones</h3>
           <p>
             Track your daily Control Score, close-rate trends, streaks, and 36 unlockable
-            milestones with live Home Screen widgets — stored strictly in local device storage.
+            milestones with live Home Screen widgets — stored strictly on your device.
           </p>
         </article>
       </div>
@@ -412,8 +501,12 @@
         <h2 id="privacy-heading">Built for Privacy from Day One</h2>
         <p>
           ScrollBrake uses Android's Accessibility Service exclusively on your device to detect
-          short-video feeds and present pause screens. Your screen content, messages, and scroll
-          history never leave your phone.
+          short-video feeds and display pause screens. Your screen content, private messages, and
+          scroll history never leave your phone.
+        </p>
+        <p class="meta-note">
+          Requires Android 8.0 or newer · Available in English, Ukrainian, Spanish, German, French,
+          Portuguese, and Polish.
         </p>
         <div class="banner-links">
           <a href="privacy.html">Privacy Policy &rarr;</a>
@@ -428,6 +521,7 @@
     <div class="container footer-inner">
       <p>&copy; 2026 ScrollBrake. All rights reserved.</p>
       <div class="footer-links">
+        <a href="index.html">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="mailto:scrollbrakestudio@gmail.com">scrollbrakestudio@gmail.com</a>
